@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f7fa">
 <meta name="robots" content="noindex, nofollow">
-<title>天异智巡 E100 · 从一帧点云到四路推力</title>
+<title>天异创新 E100 · 从一帧点云到四路推力</title>
 <meta name="description" content="用 4 分 36 秒看懂 E100 如何感知、定位和飞行。跟随信号看实机走线，拆解 3D 机身，亲手操控双摇杆。">
-<meta property="og:title" content="天异智巡 E100 · 自主飞行实验平台">
+<meta property="og:title" content="天异创新 E100 · 自主飞行实验平台">
 <meta property="og:description" content="完整影片与 3D 交互展台 · 拆解机身，追踪信号，亲手试飞">
-<meta property="og:image" content="https://e100.xzxxx.ccwu.cc/poster.jpg">
+<meta property="og:image" content="https://e100.xzxxx.ccwu.cc/poster.jpg?v=5">
 <link rel="icon" href="brand.png">
 <style>
 *{box-sizing:border-box}
@@ -81,23 +81,27 @@ nav button[aria-current=true]:after{display:none}footer{margin:12px 4vw 6px;gap:
  footer{margin:8px 3vw 0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+h1 b{display:inline-flex;align-items:center;gap:14px}h1 b img{width:clamp(98px,9vw,138px);height:auto}
+@media(max-width:720px){h1 b{display:flex;gap:9px;font-size:19px}h1 b img{width:88px}}
+@media(max-width:370px){h1 b{font-size:17px}h1 b img{width:76px}}
+@media(max-height:500px) and (orientation:landscape){h1 b{font-size:17px}h1 b img{width:80px}}
 </style>
 </head>
 <body>
 <main>
 <header>
-<h1><b>TYI E100</b>从一帧点云到四路推力</h1>
+<h1><b><img alt="天异创新" src="brand.png">E100</b>从一帧点云到四路推力</h1>
 <a class="primary" href="#3d"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>3D 交互展台</a>
 </header>
 <article>
 <section aria-label="E100 讲解影片">
 <div class="stage">
-<video controls playsinline webkit-playsinline preload="none" poster="poster.jpg" aria-label="天异智巡 E100 中文讲解，含字幕">
-<source src="mobile.mp4" type="video/mp4" media="(max-width: 800px)">
-<source src="film.mp4" type="video/mp4">
+<video controls playsinline webkit-playsinline preload="none" poster="poster.jpg?v=5" aria-label="天异创新 E100 中文讲解，含字幕">
+<source src="mobile.mp4?v=5" type="video/mp4" media="(max-width: 800px)">
+<source src="film.mp4?v=5" type="video/mp4">
 </video>
 <button hidden id="start"><svg viewBox="0 0 16 16"><path d="M2 1.6A1 1 0 0 1 3.5.7L15 7.2a1 1 0 0 1 0 1.6L3.5 15.3a1 1 0 0 1-1.5-.9z"/></svg>播放影片 <small>04:36</small></button>
-<div id="issue" hidden><p>影片加载失败，请检查网络后重试</p><button id="reload">重新加载</button><a href="mobile.mp4">直接播放 720p 版</a></div>
+<div id="issue" hidden><p>影片加载失败，请检查网络后重试</p><button id="reload">重新加载</button><a href="mobile.mp4?v=5">直接播放 720p 版</a></div>
 </div>
 <div class="controls">
 <a href="#3d-compare" id="try"><span>对照实拍与模型</span><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
@@ -119,8 +123,8 @@ nav button[aria-current=true]:after{display:none}footer{margin:12px 4vw 6px;gap:
 </main>
 <dialog id="exhibit" aria-label="3D 交互展台" class="loading"><div class="wait">正在载入交互展台…<button type="button" onclick="closeLab()">返回影片</button></div></dialog>
 <script>
-const chapters=[[0.0, "整机概览", "compare", "对照实拍与模型"], [13.2, "拆开机身", "parts", "拖动拆解滑杆"], [25.6, "两路供电", "wiring", "查看供电线束"], [41.0, "激光雷达", "lidar", "查看雷达接口"], [64.84, "FAST-LIVO 定位", "lio", "跟随点云定位"], [94.08, "双向通信", "signal", "逐步追踪信号"], [126.72, "飞控与电调", "stack", "翻看飞塔底面"], [160.96, "桨叶与升力", "principles", "观察桨叶气流"], [171.16, "PID 抗扰对比", "pid", "动手调节 PID"], [204.04, "四桨协同飞行", "pilot", "双摇杆试飞"], [257.96, "前沿研究", "vla", "体验语言任务"], [269.32, "回到整机", "", "自由旋转整机"]]
+const chapters=[[0.0, "整机概览", "compare", "对照实拍与模型"], [13.2, "拆开机身", "parts", "拖动拆解滑杆"], [25.6, "两路供电", "wiring", "查看供电线束"], [41.0, "激光雷达", "lidar", "查看雷达接口"], [64.84, "FAST-LIO 定位", "lio", "跟随点云定位"], [94.08, "双向通信", "signal", "逐步追踪信号"], [126.72, "飞控与电调", "stack", "翻看飞塔底面"], [160.96, "桨叶与升力", "principles", "观察桨叶气流"], [171.16, "PID 抗扰对比", "pid", "动手调节 PID"], [204.04, "四桨协同飞行", "pilot", "双摇杆试飞"], [257.96, "前沿研究", "vla", "体验语言任务"], [269.32, "回到整机", "", "自由旋转整机"]]
 </script>
-<script src="watch.js"></script>
+<script src="watch.js?v=5"></script>
 </body>
 </html>

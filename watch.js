@@ -14,7 +14,34 @@ const source = matchMedia('(max-width: 800px), (max-height: 500px) and (pointer:
 quality.value = source
 video.controls = false
 start.hidden = false
-video.src = source + '.mp4'
+// Cloudflare hosts the interface. The two media addresses are the same public release.
+const media = document.querySelector('video source').src
+const primary = new URL('.', media).href
+const alternate = primary.includes('raw.githubusercontent.com')
+  ? 'https://e100.xzxxx.ccwu.cc/'
+  : 'https://raw.githubusercontent.com/Xiong-z-x/e100/main/'
+let origin = primary
+const urlFor = () => origin + quality.value + '.mp4?v=5'
+video.src = urlFor()
+let watchdog
+let resumeOnError = false
+function stopTimer() { clearTimeout(watchdog) }
+function checkLoading() {
+  stopTimer()
+  if (origin === primary && !exhibit.open && !video.paused)
+    watchdog = setTimeout(() => {
+      if (!video.paused && video.readyState < 3 && !exhibit.open) failover()
+    }, 8500)
+}
+function failover() {
+  stopTimer()
+  if (origin === alternate) {
+    issue.hidden = false
+    return
+  }
+  origin = alternate
+  switchSource(resumeOnError && !exhibit.open)
+}
 
 function follow() {
   const t = pending ?? video.currentTime
@@ -42,7 +69,10 @@ function play() {
   if (exhibit.open) return
   start.hidden = true
   video.controls = true
+  const current = video.src
+  resumeOnError = true
   video.play().catch(error => {
+    if (video.src !== current || video.error) return
     if (error.name === 'NotAllowedError') return
     if (error.name !== 'AbortError') issue.hidden = false
   })
@@ -59,7 +89,8 @@ function seek(time) {
 function switchSource(resume) {
   const t = pending ?? video.currentTime
   issue.hidden = true
-  video.src = quality.value + '.mp4'
+  resumeOnError = resume
+  video.src = urlFor()
   if (t > 0) {
     pending = t
     video.preload = 'metadata'
@@ -82,9 +113,19 @@ video.onloadedmetadata = () => {
   follow()
 }
 video.ontimeupdate = video.onseeked = follow
-video.onerror = () => {issue.hidden = false}
-video.onplay = () => {if (exhibit.open) video.pause()}
-document.getElementById('reload').onclick = () => switchSource(true)
+video.onerror = failover
+video.onwaiting = checkLoading
+video.onplaying = () => {stopTimer(); issue.hidden = true}
+video.onpause = () => {stopTimer(); if (!video.error) resumeOnError = false}
+video.onplay = () => {
+  if (exhibit.open) return video.pause()
+  resumeOnError = true
+  checkLoading()
+}
+document.getElementById('reload').onclick = () => {
+  origin = primary
+  switchSource(true)
+}
 start.onclick = play
 video.onclick = () => {if (!video.controls) play()}
 
@@ -121,9 +162,9 @@ function updateLab() {
   exhibit.querySelector('.wait').firstChild.textContent = '正在载入交互展台…'
   exhibit.showModal()
   const frame = document.createElement('iframe')
-  frame.title = '天异智巡 E100 交互展台'
+  frame.title = '天异创新 E100 交互展台'
   frame.allowFullscreen = true
-  frame.src = 'lab/' + (key === '#3d' ? '' : '#' + key.slice(4))
+  frame.src = 'lab/?v=5' + (key === '#3d' ? '' : '#' + key.slice(4))
   frame.onload = () => {
     if (!frame.isConnected) return
     if (!frame.contentDocument?.getElementById('stage')) {
