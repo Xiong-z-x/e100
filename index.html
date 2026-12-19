@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fa">
+<meta name="robots" content="noindex, nofollow">
+<title>天异智巡 E100 · 从一帧点云到四路推力</title>
+<meta name="description" content="用 4 分 36 秒看懂 E100 如何感知、定位和飞行。跟随信号看实机走线，拆解 3D 机身，亲手操控双摇杆。">
+<meta property="og:title" content="天异智巡 E100 · 自主飞行实验平台">
+<meta property="og:description" content="完整影片与 3D 交互展台 · 拆解机身，追踪信号，亲手试飞">
+<meta property="og:image" content="https://e100.xzxxx.ccwu.cc/poster.jpg">
+<link rel="icon" href="brand.png">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--blue:#145add;--line:#dae2ec;--muted:#566981;font-family:"Segoe UI","PingFang SC","Microsoft YaHei UI",sans-serif;color:#112238;background:#f5f7fa;font-variant-numeric:tabular-nums}
+body{margin:0}button,a,select{font:inherit;color:inherit;touch-action:manipulation}button,a{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}button,select{cursor:pointer;border:0;background:none}button{padding:0}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #145add66;outline-offset:2px}
+[hidden]{display:none!important}svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+main{width:min(94%,1660px);margin:auto;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+header,.controls,.chapterHead,footer,.watch,.shortcuts{display:flex;align-items:center;justify-content:space-between}
+header{min-height:clamp(78px,10vh,110px);gap:20px}
+h1,h2,p{margin:0}h1{display:flex;align-items:center;font-size:clamp(16px,1.4vw,23px);font-weight:600;letter-spacing:.02em;gap:18px}
+h1 b{font-size:1.36em;letter-spacing:-.035em;font-weight:700;line-height:1.05;border-right:1px solid #c4cedd;padding-right:18px}
+.primary,#start{color:#fff;background:var(--blue);border-radius:26px;padding:0 20px;min-height:44px;font-size:15px;font-weight:600;box-shadow:0 4px 12px #124cff20;transition:background .2s}
+.primary:hover,#start:hover{background:#0647c7}
+article{display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,19vw,310px);overflow:hidden;background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 40px -30px #00235535}
+section{min-width:0;display:flex;flex-direction:column;border-right:1px solid var(--line)}
+.stage{background:#f5f7fa;position:relative;flex:1;display:grid;align-items:center}
+video{width:100%;display:block;aspect-ratio:16/9;max-height:calc(100svh - 250px);object-fit:contain;background:#f5f7fa}
+#start{position:absolute;left:4.55%;top:66%;font-size:clamp(14px,1.1vw,17px);gap:9px}
+#start svg{width:14px;fill:currentColor;stroke:none}#start small{font:500 .83em 'Segoe UI',sans-serif;opacity:.88}
+#issue{position:absolute;inset:0;background:#f5f7faed;display:grid;place-content:center;text-align:center;gap:16px;font-size:15px}#issue a{color:var(--blue);text-decoration:underline}
+.controls{min-height:62px;padding:8px clamp(15px,2.1vw,36px);gap:12px;border-top:1px solid var(--line);font-size:14px}
+#try{color:var(--blue);font-weight:600;gap:8px;min-height:40px}#try svg{width:17px}
+select{font-size:14px;background:#eff4fb;border-radius:9px;padding:7px 9px;font-weight:500;min-height:36px}
+.options{display:flex;gap:8px}
+aside{display:flex;flex-direction:column;padding:clamp(14px,1.3vw,26px);gap:10px}
+h2{font-size:16px;font-weight:650}.chapterHead{padding:3px 10px 10px}.chapterHead span{font-size:13px;color:var(--muted)}
+nav{display:grid;flex:1;grid-template-rows:repeat(12,1fr);gap:2px}
+nav button{position:relative;justify-content:flex-start;text-align:left;min-height:32px;padding:0 11px;border-radius:8px;overflow:hidden;gap:15px;font-size:14px;color:#23354a}
+nav button span{font-size:13px;color:var(--muted)}
+nav button:hover{background:#f6f8fc;color:var(--blue)}nav button[aria-current=true]{background:#edf4ff;color:#0d54d3;font-weight:600}
+nav button[aria-current=true] span{color:inherit}
+nav button[aria-current=true]:before{content:"";position:absolute;inset:auto 0 0;height:2px;transform-origin:left;transform:scaleX(var(--progress,0));transition:transform .25s linear;background:#2864e9}
+nav button[aria-current=true]:after{content:"";margin-left:auto;width:6px;height:6px;background:var(--blue);border-radius:50%}
+footer{margin:20px 0 0;font-size:13px;color:var(--muted);gap:12px;flex-wrap:wrap}
+.shortcuts{gap:clamp(16px,2.3vw,40px);font-size:14px;font-weight:600;color:#29415b}
+.shortcuts a{min-height:38px}.shortcuts a:hover,#try:hover{color:#003fae}
+.shortcuts svg{color:var(--blue)}
+dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#f5f7fa;overflow:hidden}
+body:has(dialog[open]){overflow:hidden}dialog iframe{position:relative;display:block;border:0;width:100%;height:100%;background:transparent}
+.wait{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:15px;color:#51657d}
+.wait button{color:var(--blue);min-height:42px}
+dialog.loading iframe{visibility:hidden}
+@media(min-width:1051px) and (max-height:780px){video{max-height:calc(100svh - 198px)}header{min-height:70px}footer{margin-top:10px}aside{padding-block:12px}.controls{min-height:52px}}
+@media(max-width:1050px){article{grid-template-columns:1fr}section{border:0}video{max-height:none}aside{border-top:1px solid var(--line)}nav{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;gap:4px}nav button{min-height:40px}.chapterHead{padding-bottom:2px}}
+@media(max-width:720px){
+main{width:100%;padding-top:env(safe-area-inset-top)}
+header{padding:0 4vw;min-height:78px;gap:6px}h1{display:block;font-size:13px;line-height:1.45;letter-spacing:0}h1 b{display:block;font-size:21px;border:0;padding:0;margin-bottom:4px}
+.primary{font-size:13px;min-height:40px;padding:0 13px;gap:5px}.primary svg{width:17px}
+article{border-radius:0;border-width:1px 0;box-shadow:none}#start{font-size:12px;padding:0 12px;min-height:34px;gap:6px;top:68%}#start svg{width:12px}
+.controls{padding:6px 4vw;min-height:54px;gap:4px;font-size:13px}#try{gap:4px}.options{gap:4px}select{padding:5px 4px;font-size:12px;min-height:34px}
+aside{padding:16px 3vw;gap:12px}.chapterHead{padding:0 1.5vw}h2{font-size:15px}
+nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}nav button{min-height:42px;font-size:13px;gap:8px;padding:0 7px}nav button span{font-size:12px}
+nav button[aria-current=true]:after{display:none}footer{margin:12px 4vw 6px;gap:8px;font-size:11px}footer p{width:100%;text-align:center}.shortcuts{font-size:13px;width:100%;gap:4px}.shortcuts a{gap:5px}.shortcuts svg{width:16px}}
+@media(max-width:370px){.controls{padding-inline:8px}nav button{font-size:12px;padding:0 4px;gap:5px}.primary{padding:0 9px}h1{font-size:12px}.shortcuts{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1><b>TYI E100</b>从一帧点云到四路推力</h1>
+<a class="primary" href="#3d"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>3D 交互展台</a>
+</header>
+<article>
+<section aria-label="E100 讲解影片">
+<div class="stage">
+<video controls playsinline webkit-playsinline preload="none" poster="poster.jpg" aria-label="天异智巡 E100 中文讲解，含字幕">
+<source src="mobile.mp4" type="video/mp4" media="(max-width: 800px)">
+<source src="film.mp4" type="video/mp4">
+</video>
+<button hidden id="start"><svg viewBox="0 0 16 16"><path d="M2 1.6A1 1 0 0 1 3.5.7L15 7.2a1 1 0 0 1 0 1.6L3.5 15.3a1 1 0 0 1-1.5-.9z"/></svg>播放影片 <small>04:36</small></button>
+<div id="issue" hidden><p>影片加载失败，请检查网络后重试</p><button id="reload">重新加载</button><a href="mobile.mp4">直接播放 720p 版</a></div>
+</div>
+<div class="controls">
+<a href="#3d-compare" id="try"><span>对照实拍与模型</span><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="options"><select id="quality" aria-label="清晰度"><option value="mobile">720p</option><option value="film">1080p</option></select>
+<select id="speed" aria-label="播放速度"><option value="0.85">0.85×</option><option value="1" selected>1.0×</option><option value="1.15">1.15×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select></div>
+</div>
+</section>
+<aside><div class="chapterHead"><h2>影片章节</h2><span id="count">01 / 12</span></div><nav aria-label="选择章节"></nav></aside>
+</article>
+<footer>
+<div class="shortcuts">
+<a href="#3d-parts"><svg viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>结构拆解</a>
+<a href="#3d-uart"><svg viewBox="0 0 24 24"><path d="M3 6h12a4 4 0 1 1 0 8H9a3 3 0 0 0 0 6h12M6 3 3 6l3 3m12 8 3 3-3 3"/></svg>信号跟拍</a>
+<a href="#3d-pid"><svg viewBox="0 0 24 24"><path d="M3 8h5m4 0h9M3 16h10m4 0h4"/><circle cx="10" cy="8" r="2"/><circle cx="15" cy="16" r="2"/></svg>调 PID</a>
+<a href="#3d-pilot"><svg viewBox="0 0 24 24"><path d="M7 6h10q4 0 5 10c.5 4-2 5-5 1l-1-1H8l-1 1c-3 4-5.5 3-5-1Q3 6 7 6zM6 11h4M8 9v4m8-2h.1m2 2h.1"/></svg>双杆试飞</a>
+</div>
+<p>中文旁白 · 内嵌字幕　/　飞行与调参为教学仿真</p>
+</footer>
+</main>
+<dialog id="exhibit" aria-label="3D 交互展台" class="loading"><div class="wait">正在载入交互展台…<button type="button" onclick="closeLab()">返回影片</button></div></dialog>
+<script>
+const chapters=[[0.0, "整机概览", "compare", "对照实拍与模型"], [13.2, "拆开机身", "parts", "拖动拆解滑杆"], [25.6, "两路供电", "wiring", "查看供电线束"], [41.0, "激光雷达", "lidar", "查看雷达接口"], [64.84, "FAST-LIVO 定位", "lio", "跟随点云定位"], [94.08, "双向通信", "signal", "逐步追踪信号"], [126.72, "飞控与电调", "stack", "翻看飞塔底面"], [160.96, "桨叶与升力", "principles", "观察桨叶气流"], [171.16, "PID 抗扰对比", "pid", "动手调节 PID"], [204.04, "四桨协同飞行", "pilot", "双摇杆试飞"], [257.96, "前沿研究", "vla", "体验语言任务"], [269.32, "回到整机", "", "自由旋转整机"]]
+</script>
+<script src="watch.js"></script>
+</body>
+</html>
