@@ -14,15 +14,11 @@ const source = matchMedia('(max-width: 800px), (max-height: 500px) and (pointer:
 quality.value = source
 video.controls = false
 start.hidden = false
-// Cloudflare hosts the interface. The two media addresses are the same public release.
-const media = document.querySelector('video source').src
-const primary = new URL('.', media).href
-const alternate = primary.includes('raw.githubusercontent.com')
-  ? 'https://e100.xzxxx.ccwu.cc/'
-  : 'https://raw.githubusercontent.com/Xiong-z-x/e100/main/'
-let origin = primary
-const urlFor = () => origin + quality.value + '.mp4?v=5'
-video.src = urlFor()
+const [mobile, film] = video.querySelectorAll('source')
+const media = {mobile: mobile.src, film: film.src}
+const pages = new URL(film.src).hostname === 'raw.githubusercontent.com'
+const alternate = pages ? new URL('.',film.src).href : 'https://raw.githubusercontent.com/Xiong-z-x/e100/main/'
+video.src = media[source]
 let watchdog
 let retries = 0
 let resumeOnError = false
@@ -39,14 +35,21 @@ function checkLoading() {
 }
 function failover() {
   stopTimer()
-  // A slow start and a DNS failure on the backup can coincide. Retry the first route once.
   if (retries >= 2) {
     issue.hidden = false
     return
   }
   retries++
-  origin = origin === primary ? alternate : primary
-  switchSource(resumeOnError && !exhibit.open)
+  // Keep playback on the exhibit's own host when the external HD source stalls.
+  let next
+  if (pages && quality.value === 'film') {
+    quality.value = 'mobile'
+    next = mobile.src
+  } else {
+    const primary = media[quality.value]
+    next = video.src === primary ? alternate + quality.value + '.mp4?v=5' : primary
+  }
+  switchSource(resumeOnError && !exhibit.open, next)
 }
 
 function follow() {
@@ -92,11 +95,11 @@ function seek(time) {
   }
   follow()
 }
-function switchSource(resume) {
+function switchSource(resume, next = media[quality.value]) {
   const t = pending ?? video.currentTime
   issue.hidden = true
   resumeOnError = resume
-  video.src = urlFor()
+  video.src = next
   if (t > 0) {
     pending = t
     video.preload = 'metadata'
@@ -133,7 +136,6 @@ video.onplay = () => {
   checkLoading()
 }
 document.getElementById('reload').onclick = () => {
-  origin = primary
   retries = 0
   switchSource(true)
 }
