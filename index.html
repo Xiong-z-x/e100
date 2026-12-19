@@ -64,6 +64,22 @@ aside{padding:16px 3vw;gap:12px}.chapterHead{padding:0 1.5vw}h2{font-size:15px}
 nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}nav button{min-height:42px;font-size:13px;gap:8px;padding:0 7px}nav button span{font-size:12px}
 nav button[aria-current=true]:after{display:none}footer{margin:12px 4vw 6px;gap:8px;font-size:11px}footer p{width:100%;text-align:center}.shortcuts{font-size:13px;width:100%;gap:4px}.shortcuts a{gap:5px}.shortcuts svg{width:16px}}
 @media(max-width:370px){.controls{padding-inline:8px}nav button{font-size:12px;padding:0 4px;gap:5px}.primary{padding:0 9px}h1{font-size:12px}.shortcuts{font-size:12px}}
+@media(max-width:360px){#start small{display:none}}
+@media(max-height:500px) and (orientation:landscape){
+ main{width:100%;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+ header{padding:0 3vw;min-height:54px}h1{display:flex;font-size:14px;gap:12px}h1 b{margin:0;padding:0 12px 0 0;border-right:1px solid #c4cedd}
+ .primary{min-height:36px;font-size:13px;padding:0 12px}
+ article{grid-template-columns:minmax(0,1fr) min(29vw,240px);border-radius:0;border-inline:0}
+ .stage{flex:none;display:block;height:calc(100svh - 108px);min-height:180px}
+ video{height:100%;aspect-ratio:auto}
+ #start{left:max(5%,calc(50% - (100svh - 108px)*.805));min-height:32px;font-size:12px;padding-inline:12px;top:68%}
+ #start small{display:none}
+ .controls{min-height:50px;padding:4px 12px;font-size:13px}
+ aside{border-top:0;border-left:1px solid var(--line);height:calc(100svh - 56px);min-height:230px;overflow:auto;padding:8px;gap:4px}
+ .chapterHead{padding:4px 6px 6px}h2{font-size:14px}
+ nav{grid-template-columns:1fr;gap:2px}nav button{gap:7px;min-height:35px;font-size:13px;padding:0 6px}nav button span{font-size:12px}
+ footer{margin:8px 3vw 0}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>

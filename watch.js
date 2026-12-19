@@ -10,7 +10,7 @@ const two = x => String(x).padStart(2, '0')
 let active = -1
 let pending = null
 let opener = null
-const source = matchMedia('(max-width: 800px)').matches || navigator.connection?.saveData ? 'mobile' : 'film'
+const source = matchMedia('(max-width: 800px), (max-height: 500px) and (pointer:coarse)').matches || navigator.connection?.saveData ? 'mobile' : 'film'
 quality.value = source
 video.controls = false
 start.hidden = false
@@ -24,6 +24,12 @@ function follow() {
   if (active !== i) {
     active = i
     Array.from(nav.children).forEach((button, k) => button.setAttribute('aria-current', String(i === k)))
+    if (nav.parentElement.scrollHeight > nav.parentElement.clientHeight) {
+      const item = nav.children[i].getBoundingClientRect()
+      const panel = nav.parentElement.getBoundingClientRect()
+      if (item.bottom > panel.bottom || item.top < panel.top)
+        nav.parentElement.scrollTop += item.top - panel.top - panel.height / 3
+    }
     action.hash = hash ? '3d-' + hash : '3d'
     action.firstElementChild.textContent = label
     document.getElementById('count').textContent = two(i + 1) + ' / ' + two(chapters.length)
@@ -112,6 +118,7 @@ function updateLab() {
   video.pause()
   if (exhibit.open) return
   exhibit.classList.add('loading')
+  exhibit.querySelector('.wait').firstChild.textContent = '正在载入交互展台…'
   exhibit.showModal()
   const frame = document.createElement('iframe')
   frame.title = '天异智巡 E100 交互展台'
