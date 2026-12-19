@@ -24,22 +24,28 @@ let origin = primary
 const urlFor = () => origin + quality.value + '.mp4?v=5'
 video.src = urlFor()
 let watchdog
+let retries = 0
 let resumeOnError = false
-function stopTimer() { clearTimeout(watchdog) }
+function stopTimer() {
+  clearTimeout(watchdog)
+  watchdog = null
+}
 function checkLoading() {
   stopTimer()
-  if (origin === primary && !exhibit.open && !video.paused)
+  if (!exhibit.open && !video.paused)
     watchdog = setTimeout(() => {
       if (!video.paused && video.readyState < 3 && !exhibit.open) failover()
     }, 8500)
 }
 function failover() {
   stopTimer()
-  if (origin === alternate) {
+  // A slow start and a DNS failure on the backup can coincide. Retry the first route once.
+  if (retries >= 2) {
     issue.hidden = false
     return
   }
-  origin = alternate
+  retries++
+  origin = origin === primary ? alternate : primary
   switchSource(resumeOnError && !exhibit.open)
 }
 
@@ -99,7 +105,10 @@ function switchSource(resume) {
   video.playbackRate = video.defaultPlaybackRate
   if (resume) play()
 }
-quality.onchange = () => switchSource(!video.paused)
+quality.onchange = () => {
+  retries = 0
+  switchSource(!video.paused)
+}
 speed.onchange = () => { video.defaultPlaybackRate = video.playbackRate = Number(speed.value) }
 video.onratechange = () => {
   if (!video.readyState) return
@@ -115,7 +124,8 @@ video.onloadedmetadata = () => {
 video.ontimeupdate = video.onseeked = follow
 video.onerror = failover
 video.onwaiting = checkLoading
-video.onplaying = () => {stopTimer(); issue.hidden = true}
+video.onprogress = () => {if (watchdog && video.readyState < 3) checkLoading()}
+video.onplaying = () => {stopTimer(); retries = 0; issue.hidden = true}
 video.onpause = () => {stopTimer(); if (!video.error) resumeOnError = false}
 video.onplay = () => {
   if (exhibit.open) return video.pause()
@@ -124,6 +134,7 @@ video.onplay = () => {
 }
 document.getElementById('reload').onclick = () => {
   origin = primary
+  retries = 0
   switchSource(true)
 }
 start.onclick = play
